@@ -1,0 +1,11 @@
+dataset/
+examples/
+vera/
+*.zip
+*.md
+*.jsonl
+test-results.txt
+judge_simulator.py
+check_failures.py
+verify.py
+test_*.py

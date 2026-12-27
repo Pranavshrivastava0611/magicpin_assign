@@ -1,0 +1,309 @@
+Vera 1.1.0 | Local evaluation
+Target above 90% not reached. Baseline 74%. Three full evaluations scored 78%, 78%, 82%.
+Gemma 4 via local Ollama, temperature 0, April 26 2026 replay. Unchanged simulator scoring.
+25 seed triggers across 5 batches, 10 scored actions. Full evaluation sends no customer contexts.
+Final score 41/50 (82%). Mean before per-dimension flooring 42.6/50 (85.2%).
+The final package includes a fix for changed performance snapshots and a standalone intent fix. All ten scored actions were compared with the packaged version and matched except for random conversation identifiers.
+Archive checks passed. The original 15 checks also passed. They overlap the 29 regression checks below.
+
+100 deterministic compositions and 30 matching submission rows
+40 eligible recipients, cap, suppression, consent and expiry passed
+HTTP, version replacement, wait, action, opt-out and teardown passed
+PASS Customer refusal No thanks — end
+PASS Customer refusal Nahi — end
+PASS Customer refusal Cancel — end
+PASS Customer refusal STOP — end
+PASS Slot 1 — Requested time — 5 Nov, 6pm. Please wait for the team to confirm before visiting.
+PASS Slot Option 2 please — Requested time — 6 Nov, 5pm. Please wait for the team to confirm before visiting.
+PASS Slot 1 please — Requested time — 5 Nov, 6pm. Please wait for the team to confirm before visiting.
+PASS Single-slot YES keeps offered time — Requested time — 3 May, 8am. Please wait for the team to confirm before visiting.
+PASS Merchant Do not send this — end
+PASS Merchant Please don’t go ahead — end
+PASS Merchant Go ahead — Draft checklist — Search for Bharat Dental Care on a second phone. Test Call, compare the displayed hours with your schedule and check verification in Google Business Profile. Track calls for the next 7 days.
+PASS Merchant No thanks — end
+PASS No past slots on Nov 7 — Priya ji, Dr. Meera's Dental Clinic se message hai. 6-month cleaning due 2026-11-12. Dental Cleaning @ ₹299. Kaunsa time convenient rahega?
+PASS Explicit revocation timestamp (extended schema) — suppressed
+PASS Reject empty merchant payload — 400
+PASS Consent withdrawn during chat — end
+PASS Only future times offered — Priya ji, Dr. Meera's Dental Clinic se message hai. 6-month cleaning due 2026-11-12. Dental Cleaning @ ₹299. 1) 6 Nov, 5pm Reply YES to request this time.
+PASS Late acceptance of expired time — That time has passed. Which other day and time would suit you?
+PASS Follow-through for regulation_change (2) — Draft checklist — 1. Verify the circular and effective date. 2. Audit your X-ray setup before Dec 15; document E-speed or RVG in your SOPs. 3. Record the equipment, exposure settings and review date.
+PASS Follow-through for perf_dip (4) — Draft checklist — Search for Bharat Dental Care on a second phone. Test Call, compare the displayed hours with your schedule and check verification in Google Business Profile. Track calls for the next 7 days.
+PASS Follow-through for festival_upcoming (6) — Draft for review — Planning your Diwali look in Kapra? Haircut @ ₹99 or Hair Spa @ ₹499 at Studio11 Family Salon. Message your preferred date to join our interest list.
+PASS Follow-through for winback_eligible (9) — Draft for review — Hi from Glamour Lounge Spa & Salon, Aundh! We’d love to see you again. Which day works for your next salon visit? We’ll check times for your usual service.
+PASS Follow-through for ipl_match_today (10) — Draft for review — Sant Nagar, watching DC vs MI at 7:30 PM? Beat the innings rush. Message SK Pizza Junction with your pizza order and preferred pickup time by 6:30 PM.
+PASS Follow-through for active_planning_intent (13) — Draft for review — Office lunch proposal from Mylari South Indian Cafe — 20 × Weekday Lunch Thali @ ₹149 = ₹2,980. One drop, delivery fee to be confirmed. Please confirm headcount by 10 am on the previous working day.
+PASS Follow-through for seasonal_perf_dip (14) — Draft for review — Missed a few workouts? Restart at your pace with PowerHouse Fitness, HSR Layout. 3 FREE Trial Classes. Message us for this week’s class times.
+PASS Follow-through for active_planning_intent (16) — Draft for review — Parents in Mylapore, interested in a 30-minute summer yoga taster for ages 6–9 at Zen Yoga Studio? Reply 1 for a weekday or 2 for a weekend. We’ll confirm supervision and guardian consent before enrolment.
+PASS Follow-through for supply_alert (18) — Draft checklist — For each batch (AT2024-1102, AT2024-1108), record shelf units, back stock, deliveries, patient contact status and pharmacist initials. Verify the notice with the distributor. Have the pharmacist review dispensing records and contact affected patients privately.
+PASS Follow-through for gbp_unverified (21) — Draft checklist — Open Sunrise Medicos in Google Business Profile. Check the phone, address and hours, then select Get verified. Use the method Google shows. Enter the code there only. Never share it in chat.
+PASS Standalone intent without a prior tick — Draft for review — Dr. Meera's Dental Clinic — Message us about Dental Cleaning @ ₹299 before your visit.
+0 failed
+
+Short evaluation and standalone replays on unzipped build
+
+======================================================================
+                       LLM JUDGE — PHASE2_SHORT                       
+======================================================================
+
+[INFO] Bot: http://127.0.0.1:18765
+[INFO] LLM: Ollama (gemma4:latest)
+[INFO] Loaded: 5 categories, 10 merchants, 25 triggers
+
+--- WARMUP ---
+
+[PASS] healthz (7ms)
+[PASS] metadata — Team: Vera, Model: Deterministic rules
+
+--- CONTEXT PUSH ---
+
+  [PASS] category/restaurants
+  [PASS] category/salons
+  [PASS] category/gyms
+  [PASS] category/dentists
+  [PASS] category/pharmacies
+  [PASS] merchant/001
+  [PASS] merchant/002
+  [PASS] merchant/003
+  [PASS] merchant/004
+  [PASS] merchant/005
+
+--- TICK TEST ---
+
+[INFO] Bot returned 1 action(s) (1ms)
+[LLM] Analyzing message...
+
+Message: "Dr. Meera, for your Lajpat Nagar clinic and its hi..."
+  Specificity            [██████████████████░░]  9/10
+    The message contains verifiable facts including specific dates (2026-12-15), regulatory bodies (Dental Council of India), and precise technical data (dose reduction from 1.5 mSv to 1.0 mSv).
+  Category Fit           [██████████████████░░]  9/10
+    The voice is highly clinical and peer-to-peer, perfectly matching the expected tone for a dental professional.
+  Merchant Fit           [████████████████░░░░]  8/10
+    It correctly addresses Dr. Meera and references her clinic's specific cohort ('high-risk adult cohort'), though it doesn't use performance data directly.
+  Decision Quality       [██████████████████░░]  9/10
+    The message successfully leverages the 'regulation_change' trigger with high urgency (4) to prompt immediate professional action.
+  Engagement             [████████████████░░░░]  8/10
+    It uses loss aversion by referencing a regulatory deadline and offers a low-friction next step ('Shall I send the 3-point IOPA audit?').
+
+  TOTAL: 43/50
+
+  Hint: Consider weaving in a subtle nod to current operational metrics to deepen relevance.
+
+--- FINAL SUMMARY ---
+
+[INFO] Messages scored: 1
+
+  Avg Specificity        [██████████████████░░]  9/10
+  Avg Category Fit       [██████████████████░░]  9/10
+  Avg Merchant Fit       [████████████████░░░░]  8/10
+  Avg Decision Quality   [██████████████████░░]  9/10
+  Avg Engagement         [████████████████░░░░]  8/10
+
+  AVERAGE SCORE: 43/50 (86%)
+
+  EXCELLENT
+
+======================================================================
+                           LLM JUDGE — ALL                            
+======================================================================
+
+[INFO] Bot: http://127.0.0.1:18765
+[INFO] LLM: Ollama (gemma4:latest)
+[INFO] Loaded: 5 categories, 10 merchants, 25 triggers
+
+--- WARMUP ---
+
+[PASS] healthz (1ms)
+[PASS] metadata — Team: Vera, Model: Deterministic rules
+
+--- CONTEXT PUSH ---
+
+  [PASS] category/restaurants
+  [PASS] category/salons
+  [PASS] category/gyms
+  [PASS] category/dentists
+  [PASS] category/pharmacies
+  [PASS] merchant/001
+  [PASS] merchant/002
+  [PASS] merchant/003
+  [PASS] merchant/004
+  [PASS] merchant/005
+
+--- AUTO-REPLY DETECTION ---
+
+[INFO] Turn 1: Sending auto-reply...
+[PASS] Turn 1: Bot ENDED — detected auto-reply pattern!
+
+--- INTENT TRANSITION ---
+
+[INFO] Merchant: "Ok lets do it. Whats next?"
+[INFO] Bot action: send
+[INFO] Bot body: "Draft for review — Dr. Meera's Dental Clinic — Message us about Dental Cleaning @ ₹299 before your v..."
+[PASS] Bot correctly switched to ACTION mode
+
+--- HOSTILE HANDLING ---
+
+[INFO] Merchant (hostile): "Stop messaging me. This is useless spam."
+[INFO] Bot action: end
+[PASS] Bot correctly ENDED on hostile message
+
+--- SCENARIO RESULTS ---
+
+[PASS] warmup
+[PASS] auto_reply
+[PASS] intent
+[PASS] hostile
+
+Full evaluation
+
+======================================================================
+                     LLM JUDGE — FULL_EVALUATION                      
+======================================================================
+
+[INFO] Bot: http://127.0.0.1:18766
+[INFO] LLM: Ollama (gemma4:latest)
+[INFO] Loaded: 5 categories, 10 merchants, 25 triggers
+
+--- WARMUP ---
+
+[PASS] healthz (11ms)
+[PASS] metadata — Team: Vera, Model: Deterministic rules
+
+--- CONTEXT PUSH ---
+
+  [PASS] category/restaurants
+  [PASS] category/salons
+  [PASS] category/gyms
+  [PASS] category/dentists
+  [PASS] category/pharmacies
+  [PASS] merchant/001
+  [PASS] merchant/002
+  [PASS] merchant/003
+  [PASS] merchant/004
+  [PASS] merchant/005
+
+--- FULL EVALUATION ---
+
+[PASS] All contexts pushed
+
+--- SCORING COMPOSITIONS ---
+
+[INFO] Batch 1: 2 actions (1ms)
+[LLM] Analyzing message...
+
+Message: "Dr. Meera, for your Lajpat Nagar clinic and its hi..."
+  Specificity            [██████████████████░░]  9/10
+  Category Fit           [██████████████████░░]  9/10
+  Merchant Fit           [████████████████░░░░]  8/10
+  Decision Quality       [██████████████████░░]  9/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 43/50
+[LLM] Analyzing message...
+
+Message: "Dr. Bharat, calls at Bharat Dental Care, Andheri W..."
+  Specificity            [██████████████████░░]  9/10
+  Category Fit           [██████████████████░░]  9/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [████████████████░░░░]  8/10
+  Engagement             [██████████████████░░]  9/10
+
+  TOTAL: 45/50
+[INFO] Batch 2: 3 actions (1ms)
+[LLM] Analyzing message...
+
+Message: "Suresh, DC vs MI starts at 7:30 PM today at Arun J..."
+  Specificity            [██████████████████░░]  9/10
+  Category Fit           [████████████████░░░░]  8/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [██████████████████░░]  9/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 44/50
+[LLM] Analyzing message...
+
+Message: "Anjali, 24 more clients have lapsed in the 38 days..."
+  Specificity            [████████████████░░░░]  8/10
+  Category Fit           [██████████████████░░]  9/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [████████████████░░░░]  8/10
+  Engagement             [██████████████████░░]  9/10
+
+  TOTAL: 44/50
+[LLM] Analyzing message...
+
+Message: "Lakshmi, 62 calls from 4,980 views at Studio11 Fam..."
+  Specificity            [████████████████░░░░]  8/10
+  Category Fit           [██████████████░░░░░░]  7/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [██████████████░░░░░░]  7/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 40/50
+[INFO] Batch 3: 2 actions (3ms)
+[LLM] Analyzing message...
+
+Message: "Suresh, your office thali idea could simplify the ..."
+  Specificity            [████████████████░░░░]  8/10
+  Category Fit           [██████████████░░░░░░]  7/10
+  Merchant Fit           [██████████████████░░]  9/10
+  Decision Quality       [████████████████░░░░]  8/10
+  Engagement             [██████████████████░░]  9/10
+
+  TOTAL: 41/50
+[LLM] Analyzing message...
+
+Message: "Karthik, PowerHouse Fitness, HSR Layout — views fe..."
+  Specificity            [██████████████████░░]  9/10
+  Category Fit           [████████████████░░░░]  8/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [██████████████████░░]  9/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 44/50
+[INFO] Batch 4: 2 actions (2ms)
+[LLM] Analyzing message...
+
+Message: "Ramesh, urgent recall at Apollo Health Plus Pharma..."
+  Specificity            [██████████████████░░]  9/10
+  Category Fit           [████████████████░░░░]  8/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [██████████████████░░]  9/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 44/50
+[LLM] Analyzing message...
+
+Message: "Padma, here’s a kids’ summer camp for Zen Yoga Stu..."
+  Specificity            [██████████████░░░░░░]  7/10
+  Category Fit           [██████████████████░░]  9/10
+  Merchant Fit           [████████████████░░░░]  8/10
+  Decision Quality       [██████████████░░░░░░]  7/10
+  Engagement             [████████████████░░░░]  8/10
+
+  TOTAL: 39/50
+[INFO] Batch 5: 1 actions (2ms)
+[LLM] Analyzing message...
+
+Message: "Vikas, the Google listing for Sunrise Medicos in G..."
+  Specificity            [████████████████░░░░]  8/10
+  Category Fit           [██████████████████░░]  9/10
+  Merchant Fit           [████████████████████] 10/10
+  Decision Quality       [████████████████░░░░]  8/10
+  Engagement             [██████████████░░░░░░]  7/10
+
+  TOTAL: 42/50
+
+--- FINAL SUMMARY ---
+
+[INFO] Messages scored: 10
+
+  Avg Specificity        [████████████████░░░░]  8/10
+  Avg Category Fit       [████████████████░░░░]  8/10
+  Avg Merchant Fit       [██████████████████░░]  9/10
+  Avg Decision Quality   [████████████████░░░░]  8/10
+  Avg Engagement         [████████████████░░░░]  8/10
+
+  AVERAGE SCORE: 41/50 (82%)
+
+  EXCELLENT
